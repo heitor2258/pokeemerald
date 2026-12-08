@@ -14,6 +14,13 @@ jobs:
       - name: Baixar o codigo
         uses: actions/checkout@v4
         
+      - name: Instalar Dependencias do Sistema
+        run: |
+          pacman -S --noconfirm --needed make gcc git libpng
+        
+      - name: Construir Ferramentas
+        run: make tools
+        
       - name: Compilar o Jogo
         run: make -j$(nproc)
         
