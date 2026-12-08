@@ -16,12 +16,21 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
+            build-essential \
             binutils-arm-none-eabi \
             gcc-arm-none-eabi \
             libnewlib-arm-none-eabi \
             libpng-dev \
             python3 \
-            make
+            make \
+            git
+
+      - name: Instalar agbcc
+        run: |
+          git clone https://github.com/pret/agbcc.git
+          cd agbcc
+          ./build.sh
+          ./install.sh ../
 
       - name: Construir Ferramentas
         run: make tools
