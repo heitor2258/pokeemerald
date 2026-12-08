@@ -8,22 +8,27 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: devkitpro/devkitarm
     steps:
       - name: Baixar o codigo
         uses: actions/checkout@v4
-        
-      - name: Instalar Dependencias do Sistema
+
+      - name: Instalar Dependencias
         run: |
-          pacman -S --noconfirm --needed make gcc git libpng
-        
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            binutils-arm-none-eabi \
+            gcc-arm-none-eabi \
+            libnewlib-arm-none-eabi \
+            libpng-dev \
+            python3 \
+            make
+
       - name: Construir Ferramentas
         run: make tools
-        
+
       - name: Compilar o Jogo
         run: make -j$(nproc)
-        
+
       - name: Guardar a ROM
         uses: actions/upload-artifact@v4
         with:
